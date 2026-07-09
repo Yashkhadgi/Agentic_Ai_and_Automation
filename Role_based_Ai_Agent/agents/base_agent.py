@@ -19,6 +19,7 @@ add the observation, and call the LLM again — up to MAX_TOOL_ITERATIONS.
 
 import re
 import json
+from typing import Optional, List
 from groq import Groq
 from config import Config
 from database import db
@@ -136,7 +137,7 @@ class BaseAgent:
         )
         return completion.choices[0].message.content.strip()
 
-    def _parse_tool_call(self, text: str) -> dict | None:
+    def _parse_tool_call(self, text: str) -> Optional[dict]:
         """
         Look for a TOOL_CALL directive in the LLM output.
 
@@ -171,7 +172,7 @@ class BaseAgent:
 
         return {"name": tool_name, "args": args}
 
-    def _load_memory(self, user_id: int) -> list[dict]:
+    def _load_memory(self, user_id: int) -> List[dict]:
         """
         Load the last 20 messages from DB for this user + agent_type.
         Returns a list of {"role": ..., "content": ...} dicts.

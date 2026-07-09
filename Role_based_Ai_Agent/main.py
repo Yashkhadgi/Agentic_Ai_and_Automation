@@ -5,7 +5,7 @@ Creates and configures the Flask app, registers all blueprints,
 and initializes the database. Import create_app() from here.
 """
 
-from flask import Flask, jsonify
+from flask import Flask, jsonify, render_template
 from flask_bcrypt import Bcrypt
 
 from config import Config
@@ -43,9 +43,14 @@ def create_app() -> Flask:
     app.register_blueprint(chat_bp)
     app.register_blueprint(admin_bp)
 
-    # ── Health check endpoint ─────────────────────────────────────────────────
+    # ── Full-Stack Web App UI ─────────────────────────────────────────────────
     @app.route("/")
     def index():
+        return render_template("index.html")
+
+    # ── Health check endpoint ─────────────────────────────────────────────────
+    @app.route("/api/health")
+    def health():
         return jsonify({
             "service": "AI Customer Support Platform",
             "version": "1.0.0",

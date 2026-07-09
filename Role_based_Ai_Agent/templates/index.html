@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FlowZint AI — Agentic Customer Support Platform</title>
+  
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Marked.js for Markdown Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <!-- Custom Design System CSS -->
+  <link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+  <!-- Ambient glowing Cyber Backgrounds -->
+  <div class="ambient-glow glow-indigo"></div>
+  <div class="ambient-glow glow-cyan"></div>
+
+  <!-- Top Glass Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-brand">
+      <div class="logo-badge">
+        <i class="fa-solid fa-robot"></i>
+      </div>
+      <div>
+        <h1 class="brand-title">FlowZint AI <span class="hackathon-tag">Hackathon 2026</span></h1>
+        <p class="brand-subtitle">Role-Based Multi-Agent Support Platform</p>
+      </div>
+    </div>
+
+    <div class="nav-actions" id="navActions" style="display: none;">
+      <div class="user-badge" id="navUserBadge">
+        <span class="role-pill" id="navUserRole">Role</span>
+        <span class="user-name" id="navUserName">User</span>
+      </div>
+      <button class="btn btn-outline btn-sm" id="logoutBtn" title="Log out">
+        <i class="fa-solid fa-right-from-bracket"></i> Switch Persona
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Application Container -->
+  <main class="app-container">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: AUTHENTICATION / JUDGE DEMO PORTAL -->
+    <!-- ========================================== -->
+    <section id="auth-view" class="view-section active">
+      <div class="auth-wrapper">
+        <!-- Hackathon Intro Banner Card -->
+        <div class="hackathon-hero-card">
+          <div class="hero-header">
+            <span class="badge-glow">FlowZint AI Hackathon 2026 Submission</span>
+            <h2>Autonomous Multi-Agent Support System</h2>
+            <p>Experience an agentic workflow where 3 specialized LLM agents perceive, reason, invoke backend tools, and collaborate across user roles.</p>
+          </div>
+
+          <div class="agent-cards-grid">
+            <div class="agent-mini-card">
+              <div class="mini-icon icon-green"><i class="fa-solid fa-user-headset"></i></div>
+              <h4>Customer Care Bot</h4>
+              <p>Autonomous FAQ search & instant ticket triage</p>
+            </div>
+            <div class="agent-mini-card">
+              <div class="mini-icon icon-yellow"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <h4>Support Copilot</h4>
+              <p>AI Ticket Summarizer & Reply Draft Generator</p>
+            </div>
+            <div class="agent-mini-card">
+              <div class="mini-icon icon-red"><i class="fa-solid fa-chart-line"></i></div>
+              <h4>Admin Advisor</h4>
+              <p>Platform Analytics & Policy Intelligence</p>
+            </div>
+          </div>
+
+          <div class="judge-demo-box">
+            <h3>⚡ 1-Click Judge Demo Logins</h3>
+            <p>Select any persona below to instantly launch into that role's live workspace:</p>
+            <div class="judge-buttons">
+              <button class="btn btn-judge btn-judge-customer" onclick="quickLogin('customer')">
+                <i class="fa-solid fa-user"></i> Launch Customer Portal
+              </button>
+              <button class="btn btn-judge btn-judge-agent" onclick="quickLogin('support_agent')">
+                <i class="fa-solid fa-headset"></i> Launch Support Agent Desk
+              </button>
+              <button class="btn btn-judge btn-judge-admin" onclick="quickLogin('admin')">
+                <i class="fa-solid fa-shield-halved"></i> Launch Admin Command Center
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Manual Auth Glass Form -->
+        <div class="auth-form-card">
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Sign In</button>
+            <button class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">New Account</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="loginEmail" placeholder="e.g., alice@test.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="loginPassword" placeholder="••••••••" required />
+              </div>
+            </div>
+            <div id="loginError" class="form-alert error" style="display: none;"></div>
+            <button type="submit" class="btn btn-primary btn-block">
+              Sign In <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+
+          <!-- Register Form -->
+          <form id="registerForm" class="auth-form" style="display: none;" onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label>Full Name</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="regName" placeholder="Alex Rivera" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="regEmail" placeholder="alex@flowzint.in" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-icon">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="regPassword" placeholder="••••••••" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Persona Role</label>
+              <select id="regRole" class="form-select">
+                <option value="customer">Customer (Ticket Submission & AI Support)</option>
+                <option value="support_agent">Support Agent (Ticket Management & AI Copilot)</option>
+                <option value="admin">Admin (Executive Analytics & System Access)</option>
+              </select>
+            </div>
+            <div id="regError" class="form-alert error" style="display: none;"></div>
+            <button type="submit" class="btn btn-primary btn-block">
+              Create Account <i class="fa-solid fa-user-plus"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: CUSTOMER SUPPORT PORTAL            -->
+    <!-- ========================================== -->
+    <section id="customer-view" class="view-section">
+      <div class="portal-grid">
+        <!-- Left Column: Tickets & Creator -->
+        <div class="portal-side">
+          <div class="glass-card section-header-card">
+            <div>
+              <h3><i class="fa-solid fa-ticket"></i> My Support Tickets</h3>
+              <p>Track your issues or open a new support request</p>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="openCreateTicketModal()">
+              <i class="fa-solid fa-plus"></i> New Ticket
+            </button>
+          </div>
+
+          <div class="ticket-list-container" id="customerTicketsList">
+            <!-- Dynamically loaded tickets -->
+          </div>
+        </div>
+
+        <!-- Right Column: AI Live Chatbot -->
+        <div class="portal-main">
+          <div class="glass-card chat-card">
+            <div class="chat-header">
+              <div class="chat-header-info">
+                <div class="agent-avatar customer-avatar">
+                  <i class="fa-solid fa-headset"></i>
+                </div>
+                <div>
+                  <h4>AI Customer Care Bot</h4>
+                  <span class="status-indicator"><span class="dot green"></span> Online · Agentic Llama 3.1</span>
+                </div>
+              </div>
+              <button class="btn btn-icon" onclick="clearChatHistory('customer_support')" title="Clear Chat History">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+
+            <div class="chat-messages" id="customerChatMessages">
+              <div class="message assistant">
+                <div class="message-bubble">
+                  <strong>👋 Hello! I am your AI Customer Support Agent.</strong>
+                  <p>I can instantly search our knowledge base to resolve your issue or automatically create and inspect support tickets for you. How can I help today?</p>
+                </div>
+              </div>
+            </div>
+
+            <form class="chat-input-bar" onsubmit="sendChatMessage(event, 'customer_support', 'customerChatInput', 'customerChatMessages')">
+              <input type="text" id="customerChatInput" placeholder="Ask a question or describe your issue..." autocomplete="off" required />
+              <button type="submit" class="btn btn-send">
+                <i class="fa-solid fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 3: SUPPORT AGENT WORKSPACE            -->
+    <!-- ========================================== -->
+    <section id="agent-view" class="view-section">
+      <div class="portal-grid">
+        <!-- Left Column: All Tickets Triage Desk -->
+        <div class="portal-side portal-side-wide">
+          <div class="glass-card section-header-card">
+            <div>
+              <h3><i class="fa-solid fa-headset"></i> Support Agent Desk</h3>
+              <p>Manage, prioritize, and resolve incoming tickets</p>
+            </div>
+            <div class="ticket-filters">
+              <select id="agentStatusFilter" class="form-select filter-select" onchange="loadAgentTickets()">
+                <option value="all">All Statuses</option>
+                <option value="open">Open</option>
+                <option value="in_progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ticket-list-container" id="agentTicketsList">
+            <!-- Dynamically loaded tickets -->
+          </div>
+        </div>
+
+        <!-- Right Column: Ticket Inspection & AI Copilot -->
+        <div class="portal-main">
+          <!-- Ticket Inspection Panel -->
+          <div class="glass-card detail-card" id="agentTicketDetailCard" style="display: none;">
+            <div class="detail-header">
+              <div id="agentTicketDetailTitle">Select a ticket</div>
+              <div class="detail-status-controls">
+                <select id="agentDetailStatusSelect" class="form-select status-select" onchange="updateSelectedTicketStatus(this.value)">
+                  <option value="open">Open</option>
+                  <option value="in_progress">In Progress</option>
+                  <option value="resolved">Resolved</option>
+                  <option value="closed">Closed</option>
+                </select>
+              </div>
+            </div>
+            <div class="detail-body" id="agentTicketDetailBody"></div>
+
+            <!-- AI Copilot Quick Action Buttons -->
+            <div class="ai-copilot-actions">
+              <button class="btn btn-ai-action" onclick="summarizeCurrentTicket()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> ✨ AI Summarize Ticket
+              </button>
+              <button class="btn btn-ai-action" onclick="draftReplyCurrentTicket()">
+                <i class="fa-solid fa-reply"></i> ✍️ AI Draft Customer Reply
+              </button>
+            </div>
+
+            <!-- AI Result Display Box -->
+            <div class="ai-result-box" id="agentAiResultBox" style="display: none;"></div>
+          </div>
+
+          <!-- AI Support Assistant Chat Card -->
+          <div class="glass-card chat-card compact-chat">
+            <div class="chat-header">
+              <div class="chat-header-info">
+                <div class="agent-avatar agent-avatar-yellow">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+                <div>
+                  <h4>Support AI Copilot</h4>
+                  <span class="status-indicator"><span class="dot yellow"></span> Internal Agentic Assistant</span>
+                </div>
+              </div>
+              <button class="btn btn-icon" onclick="clearChatHistory('support_assistant')" title="Clear Chat">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+
+            <div class="chat-messages" id="agentChatMessages">
+              <div class="message assistant">
+                <div class="message-bubble">
+                  <strong>🔧 Ready to assist!</strong>
+                  <p>Ask me to inspect ticket IDs, check FAQs, or suggest solutions.</p>
+                </div>
+              </div>
+            </div>
+
+            <form class="chat-input-bar" onsubmit="sendChatMessage(event, 'support_assistant', 'agentChatInput', 'agentChatMessages')">
+              <input type="text" id="agentChatInput" placeholder="Ask AI Copilot for help..." autocomplete="off" required />
+              <button type="submit" class="btn btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- VIEW 4: ADMIN COMMAND CENTER               -->
+    <!-- ========================================== -->
+    <section id="admin-view" class="view-section">
+      <!-- Analytics Stat Bar -->
+      <div class="stats-grid" id="adminStatsGrid">
+        <div class="glass-card stat-card">
+          <div class="stat-icon icon-indigo"><i class="fa-solid fa-ticket"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Total Tickets</span>
+            <h2 id="statTotalTickets">0</h2>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon icon-red"><i class="fa-solid fa-fire"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Open Tickets</span>
+            <h2 id="statOpenTickets">0</h2>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon icon-green"><i class="fa-solid fa-check-circle"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Resolved Tickets</span>
+            <h2 id="statResolvedTickets">0</h2>
+          </div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-icon icon-cyan"><i class="fa-solid fa-users"></i></div>
+          <div class="stat-info">
+            <span class="stat-label">Registered Users</span>
+            <h2 id="statTotalUsers">0</h2>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Main Split Layout -->
+      <div class="portal-grid">
+        <!-- Left: Recent Tickets & Platform Users -->
+        <div class="portal-side portal-side-wide">
+          <div class="glass-card admin-table-card">
+            <div class="section-header-card">
+              <h3><i class="fa-solid fa-list-check"></i> Platform Overview</h3>
+              <div class="auth-tabs mini-tabs">
+                <button class="auth-tab active" id="tabAdminTickets" onclick="switchAdminTab('tickets')">Recent Tickets</button>
+                <button class="auth-tab" id="tabAdminUsers" onclick="switchAdminTab('users')">All Users</button>
+              </div>
+            </div>
+            <div id="adminTableContent" class="table-responsive">
+              <!-- Dynamically populated table -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Admin AI Executive Advisor -->
+        <div class="portal-main">
+          <div class="glass-card chat-card">
+            <div class="chat-header">
+              <div class="chat-header-info">
+                <div class="agent-avatar admin-avatar">
+                  <i class="fa-solid fa-shield-halved"></i>
+                </div>
+                <div>
+                  <h4>AI Admin Executive Advisor</h4>
+                  <span class="status-indicator"><span class="dot red"></span> Full Platform Access</span>
+                </div>
+              </div>
+              <button class="btn btn-icon" onclick="clearChatHistory('admin_assistant')" title="Clear Chat">
+                <i class="fa-solid fa-trash-can"></i>
+              </button>
+            </div>
+
+            <div class="chat-messages" id="adminChatMessages">
+              <div class="message assistant">
+                <div class="message-bubble">
+                  <strong>⚙️ Executive Advisor Online.</strong>
+                  <p>Ask me for system overviews, SLA escalations, or user audit insights.</p>
+                </div>
+              </div>
+            </div>
+
+            <form class="chat-input-bar" onsubmit="sendChatMessage(event, 'admin_assistant', 'adminChatInput', 'adminChatMessages')">
+              <input type="text" id="adminChatInput" placeholder="Ask Admin Advisor..." autocomplete="off" required />
+              <button type="submit" class="btn btn-send"><i class="fa-solid fa-paper-plane"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================== -->
+  <!-- MODAL: CREATE NEW TICKET                   -->
+  <!-- ========================================== -->
+  <div class="modal-backdrop" id="createTicketModal" style="display: none;">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-plus-circle"></i> Create Support Ticket</h3>
+        <button class="btn btn-icon" onclick="closeCreateTicketModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="submitNewTicket(event)">
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="newTicketSubject" class="form-input" placeholder="Brief summary of issue..." required />
+        </div>
+        <div class="form-group">
+          <label>Category</label>
+          <select id="newTicketCategory" class="form-select">
+            <option value="technical">Technical Issue / Bug</option>
+            <option value="billing">Billing & Payments</option>
+            <option value="account">Account Settings & Login</option>
+            <option value="general">General Question</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Priority</label>
+          <select id="newTicketPriority" class="form-select">
+            <option value="low">Low (General inquiry)</option>
+            <option value="medium" selected>Medium (Standard assistance)</option>
+            <option value="high">High (Feature blocking issue)</option>
+            <option value="urgent">Urgent (System outage or payment issue)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="newTicketDescription" rows="4" class="form-textarea" placeholder="Provide full details so our AI or support team can help faster..." required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" onclick="closeCreateTicketModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Submit Ticket</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/chat.js"></script>
+  <script src="/static/js/customer.js"></script>
+  <script src="/static/js/agent.js"></script>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>
